@@ -1,0 +1,135 @@
+/* ========== BILLS ========== */
+.bills-container {
+  padding: 28px 32px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Encabezado */
+.bills-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.bills-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.btn-crear {
+  background-color: transparent;
+  color: #22c55e;
+  border: 1px solid #22c55e;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-crear:hover {
+  background-color: #22c55e;
+  color: #0f172a;
+}
+
+/* Tabla */
+.bills-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.bills-table thead tr {
+  background-color: #1e293b;
+}
+
+.bills-table th {
+  text-align: left;
+  padding: 12px 16px;
+  color: #22c55e;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  /* Sin border aquí — el separador lo pone el primer td de cada fila */
+}
+
+.bills-table tbody tr {
+  background-color: #0f172a;
+}
+
+.bills-table td {
+  padding: 13px 16px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #243044;
+  vertical-align: middle;
+}
+
+.bills-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bills-table tbody tr:hover {
+  background-color: #1a2740;
+  transition: background-color 0.15s;
+}
+
+/* Monto */
+.monto {
+  font-weight: 600;
+  color: #4ade80;
+  letter-spacing: 0.3px;
+}
+
+/* Badge categoría */
+.badge {
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Acciones */
+.td-acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-editar,
+.btn-eliminar {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-editar:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: scale(1.1);
+}
+
+.btn-eliminar:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: scale(1.1);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px !important;
+  color: #475569;
+  font-style: italic;
+}

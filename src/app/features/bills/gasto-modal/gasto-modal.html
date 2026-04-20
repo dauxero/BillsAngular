@@ -1,0 +1,71 @@
+<div class="modal-overlay" *ngIf="visible" (click)="onOverlayClick($event)">
+  <div class="modal-box" role="dialog" aria-modal="true">
+
+
+    <div class="modal-header">
+      <h2 class="modal-title">{{ titulo }}</h2>
+      <button class="btn-close" (click)="onCerrar()" aria-label="Cerrar">✕</button>
+    </div>
+
+
+    <form class="modal-form" (ngSubmit)="onGuardar()">
+
+
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <input
+          id="descripcion"
+          type="text"
+          [(ngModel)]="form.descripcion"
+          name="descripcion"
+          placeholder="Ej: Arriendo apartamento..."
+          required
+        />
+      </div>
+
+
+      <div class="form-group">
+        <label for="monto">Monto (COP)</label>
+        <input
+          id="monto"
+          type="number"
+          [(ngModel)]="form.monto"
+          name="monto"
+          placeholder="Ej: 500000"
+          min="0"
+          required
+        />
+      </div>
+
+
+      <div class="form-group">
+        <label for="fecha">Fecha</label>
+        <input
+          id="fecha"
+          type="date"
+          [(ngModel)]="form.fecha"
+          name="fecha"
+          required
+        />
+      </div>
+
+
+      <div class="form-group">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" [(ngModel)]="form.categoria" name="categoria" required>
+          <option value="" disabled>Selecciona una categoría</option>
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancelar" (click)="onCerrar()">Cancelar</button>
+        <button type="submit" class="btn-guardar">
+          {{ gastoEditar ? 'Guardar Cambios' : 'Crear Gasto' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

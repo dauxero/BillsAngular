@@ -1,0 +1,46 @@
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: 200px;
+  min-height: calc(100vh - 60px - 48px);
+  background-color: #1e293b;
+  padding: 20px 0;
+  border-right: 1px solid #334155;
+}
+
+.sidebar-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-item {
+  padding: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: #334155;
+  border-left-color: #22c55e;
+  color: #f1f5f9;
+}
+
+/* Link activo (ruta actual) */
+.sidebar-link.active {
+  background-color: #334155;
+  border-left-color: #22c55e;
+  color: #22c55e;
+  font-weight: 600;
+}

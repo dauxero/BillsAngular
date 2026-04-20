@@ -1,0 +1,59 @@
+<div class="bills-container">
+
+
+  <div class="bills-header">
+    <h1 class="bills-title">Listado de Gastos</h1>
+    <button class="btn-crear" (click)="abrirModalNuevo()">+ Crear Nuevo Gasto</button>
+  </div>
+
+
+  <table class="bills-table">
+    <thead>
+      <tr>
+        <th>Descripción</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let gasto of gastos()">
+        <td>{{ gasto.descripcion }}</td>
+        <td class="monto">{{ formatCOP(gasto.monto) }}</td>
+        <td>{{ gasto.fecha | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <span class="badge">{{ gasto.categoria }}</span>
+        </td>
+        <td class="td-acciones">
+          <button
+            class="btn-editar"
+            title="Editar"
+            (click)="abrirModalEditar(gasto)">
+            ✏️
+          </button>
+          <button
+            class="btn-eliminar"
+            title="Eliminar"
+            (click)="eliminarGasto(gasto.id)">
+            🗑️
+          </button>
+        </td>
+      </tr>
+
+
+      <tr *ngIf="gastos().length === 0">
+        <td colspan="5" class="empty-state">No hay gastos registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+
+<app-gasto-modal
+  [visible]="modalVisible()"
+  [gastoEditar]="gastoSeleccionado()"
+  (cerrar)="cerrarModal()"
+  (guardar)="guardarGasto($event)">
+</app-gasto-modal>

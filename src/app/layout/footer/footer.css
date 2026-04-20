@@ -1,0 +1,21 @@
+/* ========== FOOTER ========== */
+.footer {
+  background-color: #0f172a;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid #22c55e;
+}
+
+.footer-text {
+  color: #64748b;
+  font-size: 0.82rem;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.footer-text span {
+  color: #22c55e;
+  font-weight: 600;
+}
