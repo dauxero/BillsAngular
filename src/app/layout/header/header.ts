@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { BillsService } from '../../servicebills';
 
 @Component({
   selector: 'app-header',
@@ -6,4 +8,14 @@ import { Component } from '@angular/core';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {}
+export class Header {
+  constructor(
+    private service: BillsService,
+    private router: Router,
+  ) {}
+
+  onLogout(): void {
+    this.service.logout();
+    this.router.navigate(['/login']);
+  }
+}

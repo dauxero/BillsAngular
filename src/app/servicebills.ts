@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, map, tap, catchError, of } from 'rxjs';
 import { Gasto } from './features/bills/gasto.model';
 
 
@@ -10,6 +10,13 @@ interface ExpenseApi {
   amount: number;
   date: string;
   category: number;
+}
+
+
+
+interface LoginResponse {
+  username: string;
+  status: string;
 }
 
 @Injectable({
@@ -39,6 +46,9 @@ export class BillsService {
     4: 'Salud',
     5: 'Otros',
   };
+
+
+  readonly isAuthenticated = signal(this.hasToken());
 
   constructor(private http: HttpClient) {}
 
@@ -93,5 +103,46 @@ export class BillsService {
       date:        gasto.fecha,
       category:    this.categoriaToApi[gasto.categoria] ?? 5,
     };
+  }
+
+
+
+  login(username: string, password: string): Observable<boolean> {
+    const params = new HttpParams()
+      .set('username', username)
+      .set('password', password);
+
+    return this.http
+      .get<LoginResponse>(`${this.apiUrl}/login`, { params })
+      .pipe(
+        tap((res) => {
+          sessionStorage.setItem('auth_user', res.username);
+          this.isAuthenticated.set(true);
+        }),
+        map(() => true),
+        catchError(() => {
+          this.isAuthenticated.set(false);
+          return of(false);
+        }),
+      );
+  }
+
+
+
+  logout(): void {
+    sessionStorage.removeItem('auth_user');
+    this.isAuthenticated.set(false);
+  }
+
+
+
+  getUsername(): string | null {
+    return sessionStorage.getItem('auth_user');
+  }
+
+
+
+  private hasToken(): boolean {
+    return sessionStorage.getItem('auth_user') !== null;
   }
 }
