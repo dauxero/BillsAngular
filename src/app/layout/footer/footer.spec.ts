@@ -16,7 +16,10 @@ describe('Footer', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renderiza el footer con el año actual', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const footerText = compiled.querySelector('.footer-text');
+    expect(footerText).toBeTruthy();
+    expect(footerText?.textContent).toContain('2026');
   });
 });
